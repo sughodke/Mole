@@ -140,6 +140,38 @@ jobs:
           # never become releases/latest and reach install.sh or `mo update`.
           prerelease: ${{ contains(github.ref_name, '-') }}
 
+  update-flake:
+    name: Update Nix Prebuilt Hashes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: release
+    # Only a stable release moves the mole-bin flake package.
+    if: ${{ !contains(github.ref_name, '-') }}
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Update package-bin.json
+        run: ./scripts/update-flake-hashes.sh "${GITHUB_REF_NAME#V}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Commit updated hashes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-bin.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "nix: update mole-bin hashes for ${GITHUB_REF_NAME}"
+            git push origin main
+          fi
+
   update-homebrew-core:
     name: Update Homebrew Core
     runs-on: ubuntu-latest

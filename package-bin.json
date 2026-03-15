@@ -1,0 +1,9 @@
+{
+  "version": "1.75.0",
+  "hashes": {
+    "analyze-darwin-amd64": "sha256-o885Iw2J3CFTobmi5TCcMqfQFYvYEB9OL7Eo8vtZwDc=",
+    "analyze-darwin-arm64": "sha256-zXev00r8TuBTY7CET7wcGTnK2EtLknC4fUnQjH6kHr8=",
+    "status-darwin-amd64": "sha256-jdPPq4QEsnK7xH24NRuKaJQY/tZAzmJF++1iuDvEgdI=",
+    "status-darwin-arm64": "sha256-IRByCTrB4EcvrR7Pz/QBkM4R6goOIyF1Zq2MO4AksFY="
+  }
+}

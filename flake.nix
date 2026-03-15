@@ -22,6 +22,8 @@
 
       packages = builtins.mapAttrs (system: pkgs: {
         mole = pkgs.callPackage ./package.nix { };
+        # Same layout, but analyze/status come prebuilt from the GitHub release
+        mole-bin = pkgs.callPackage ./package-bin.nix { };
         default = inputs.self.packages.${system}.mole;
       }) darwinPackages;
 

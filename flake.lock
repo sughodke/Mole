@@ -3,16 +3,16 @@
     "mole-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1795269934,
-        "narHash": "sha256-Ve0/LOW/AY414QJB/ENApMdesSR4VfQ8R3l/pXHBQwE=",
+        "lastModified": 1795777928,
+        "narHash": "sha256-3LmRQO+qmOSR3TKX3Wp30+XFKbcbW/vESmivFu8HN3s=",
         "owner": "tw93",
         "repo": "Mole",
-        "rev": "5ac537f14cc0249ff598e903ae353b952fd375f9",
+        "rev": "9c8d45cfa256df5fdce8c804e28b6b486bd6efaf",
         "type": "github"
       },
       "original": {
         "owner": "tw93",
-        "ref": "V1.74.0",
+        "ref": "V1.75.0",
         "repo": "Mole",
         "type": "github"
       }

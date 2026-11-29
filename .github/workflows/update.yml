@@ -1,0 +1,61 @@
+name: Track upstream release
+
+# Moves the flake to tw93/Mole's latest release once a week, after checking
+# that the package builds. Only flake.nix, flake.lock and package-bin.json
+# change, so the default GITHUB_TOKEN can push (it cannot push workflow files).
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays 06:17 UTC
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (blank = latest)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: track-upstream
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+
+      - name: Update to upstream release
+        id: update
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          out=$(./scripts/update.sh "$VERSION")
+          echo "$out"
+          if [[ "$out" == *"updated ("* ]]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "version=$(sed -n 's/.*"version": "\([^"]*\)".*/\1/p' package-bin.json)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build and smoke-test
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          nix build .#mole-bin -L
+          ./result/bin/mo --version
+          ./result/share/mole/bin/status-go --help > /dev/null 2>&1 || true
+
+      - name: Commit and push
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add flake.nix flake.lock package-bin.json
+          git commit -m "mole-bin: track upstream V${{ steps.update.outputs.version }}"
+          git push

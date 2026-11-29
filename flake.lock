@@ -1,0 +1,45 @@
+{
+  "nodes": {
+    "mole-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795777928,
+        "narHash": "sha256-3LmRQO+qmOSR3TKX3Wp30+XFKbcbW/vESmivFu8HN3s=",
+        "owner": "tw93",
+        "repo": "Mole",
+        "rev": "9c8d45cfa256df5fdce8c804e28b6b486bd6efaf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tw93",
+        "ref": "V1.75.0",
+        "repo": "Mole",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1795844782,
+        "narHash": "sha256-5JzQKQZg/UJ2kuO4dui3TZvOkzxA/1hFz2b2vqqHKHU=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "b2af9429bfe9b95f6d76b5fc2788627978c5b4ff",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-26.05-darwin",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "mole-src": "mole-src",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

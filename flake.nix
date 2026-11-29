@@ -5,7 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
     # Upstream source at the release tag. Rewritten by scripts/update.sh.
     mole-src = {
-      url = "github:tw93/Mole/V1.75.0";
+      url = "github:tw93/Mole/V1.74.0";
       flake = false;
     };
   };
